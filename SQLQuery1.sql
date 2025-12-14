@@ -1,19 +1,10 @@
--- 1. —Ú‚Ó˛∫ÏÓ ·‡ÁÛ, ˇÍ˘Ó ‚ÓÌ‡ ˘Â ÌÂ ≥ÒÌÛ∫
-IF DB_ID('CalculatorDB') IS NULL
-BEGIN
-    CREATE DATABASE CalculatorDB;
-END
-GO
-
 USE CalculatorDB;
 GO
 
--- 2. ¬Ë‰‡Îˇ∫ÏÓ Ú‡·ÎËˆ˛ TestCases, ˇÍ˘Ó ‚ÓÌ‡ ≥ÒÌÛ∫
 IF OBJECT_ID('dbo.TestCases','U') IS NOT NULL
     DROP TABLE dbo.TestCases;
 GO
 
--- 3. —Ú‚Ó˛∫ÏÓ Ú‡·ÎËˆ˛ ‰Îˇ ÚÂÒÚÓ‚Ëı ÍÂÈÒ≥‚
 CREATE TABLE dbo.TestCases (
     Id INT IDENTITY(1,1) PRIMARY KEY,
     Expression NVARCHAR(MAX) NOT NULL,
@@ -21,7 +12,7 @@ CREATE TABLE dbo.TestCases (
 );
 GO
 
--- 4. ¬ÒÚ‡‚Îˇ∫ÏÓ ÚÂÒÚÓ‚≥ ‚Ë‡ÁË
+-- –û—Å–Ω–æ–≤–Ω—ñ + —É–Ω—ñ–∫–∞–ª—å–Ω—ñ –¥–æ–¥–∞—Ç–∫–æ–≤—ñ —Ç–µ—Å—Ç–∏
 INSERT INTO dbo.TestCases (Expression, ExpectedResult) VALUES
 ('2+2', '4'),
 ('10/2', '5'),
@@ -36,6 +27,13 @@ INSERT INTO dbo.TestCases (Expression, ExpectedResult) VALUES
 ('12/', 'Error 05'),
 ('9999999999999+1', 'Error 06'),
 (CAST(REPLICATE('1', 66000) AS NVARCHAR(MAX)), 'Error 07'),
-('1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1', 'Error 08');
+('1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1', 'Error 08'),
+
+-- –£–Ω—ñ–∫–∞–ª—å–Ω—ñ –¥–æ–¥–∞—Ç–∫–æ–≤—ñ 4.3.*
+('((((1+2))))', 'Error 01'),      -- –ì–ª–∏–±–∏–Ω–∞ –≤–∫–ª–∞–¥–µ–Ω–æ—Å—Ç—ñ > 3
+('m5 + p3', '-2'),                 -- –£–Ω–∞—Ä–Ω—ñ m/p
+('10 / 3 mod 2', '1'),            -- –û–ø–µ—Ä–∞—Ç–æ—Ä–∏ / —Ç–∞ mod
+('(   3 +  5  ) * 2', '16'),      -- –ü—Ä–æ–ø—É—Å–∫–∏ —É –≤–∏—Ä–∞–∑—ñ
+('{1+2}', 'Error 02');             -- –ù–µ–ø—Ä–∞–≤–∏–ª—å–Ω—ñ –¥—É–∂–∫–∏
 GO
 
